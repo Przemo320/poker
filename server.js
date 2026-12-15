@@ -1,3 +1,4 @@
+import { serve, startPing } from './public.js';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -29,7 +30,8 @@ export function application(store) {
     };
     try {
       const url = new URL(req.url, 'http://localhost'), path = url.pathname;
-      if (req.method === 'GET' && ['/', '/health'].includes(path)) return send(200, {ok:true, name:'River · Poker przy stole'});
+      if (req.method === 'GET' && path === '/health') return send(200, {ok:true, name:'River · Poker przy stole'});
+      if (await serve(req,res,path)) return;
       const token = (req.headers.authorization || '').replace(/^Bearer /, '');
       check(/^[A-Za-z0-9_-]{43}$/.test(token), 'Brak ważnego klucza sesji.', 401);
       const key = hash(token);
@@ -76,6 +78,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const clean = () => Promise.resolve(store.clean(Date.now() - 7*86400000)).catch(() => console.error('Błąd porządkowania pokojów.'));
   await clean(); setInterval(clean, 3600000).unref();
   const server = application(store);
+  startPing();
   server.listen(Number(process.env.PORT || 3000),'0.0.0.0', () => console.log('River gotowy na porcie', server.address().port));
   process.on('SIGTERM', () => server.close(async () => { await store.close(); process.exit(0); }));
 }

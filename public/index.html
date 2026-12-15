@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Stół do Texas Hold’em z własną talią. Dołącz przez kod i rozliczaj żetony z przyjaciółmi na telefonie lub w przeglądarce.">
+  <title>River Poker · Twój stół</title>
+  <link rel="icon" href="/river.png?v=111">
+  <link rel="stylesheet" href="/style.css?v=111">
+  <script defer src="/river.js"></script>
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="/"><img src="/river.png?v=111" alt="" width="44" height="44">River Poker</a>
+  <a class="current" href="/" aria-current="page"><i data-icon="cards"></i>Stół</a>
+  <button id="help"><i data-icon="help"></i>Jak grać</button>
+  <a id="download" hidden download><i data-icon="download"></i>Pobierz APK</a>
+</nav></header>
+<main>
+<section id="home">
+  <div class="intro">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Texas Hold’em</div>
+        <h1>Poker przy stole</h1>
+      </div>
+      <svg class="aces" viewBox="0 0 170 142" aria-hidden="true">
+        <defs>
+          <path id="spade" d="M0 -21C-5 -12 -18 -6 -18 4C-18 15 -7 18 -2 9Q-3 16 -8 19H8Q3 16 2 9C7 18 18 15 18 4C18 -6 5 -12 0 -21"/>
+          <path id="diamond" d="M0 -19L14 0L0 19L-14 0Z"/>
+          <linearGradient id="face" x2="1" y2="1"><stop stop-color="#f3fff7"/><stop offset="1" stop-color="#a2d9bd"/></linearGradient>
+        </defs>
+        <g transform="translate(59 73) rotate(-17)">
+          <rect x="-38" y="-53" width="76" height="106" rx="9" stroke="#65ad84" fill="#143625"/>
+          <rect x="-33" y="-48" width="66" height="96" rx="6" stroke="#397654" fill="none"/>
+          <g fill="#b0eccc"><text x="-29" y="-29">A</text><use href="#diamond" transform="translate(-23 -20) scale(.32)"/><use href="#diamond"/></g>
+        </g>
+        <g transform="translate(106 71) rotate(13)">
+          <rect x="-38" y="-53" width="76" height="106" rx="9" fill="url(#face)"/>
+          <rect x="-33" y="-48" width="66" height="96" rx="6" stroke="#65a284" fill="none"/>
+          <g fill="#123423"><text x="-29" y="-29">A</text><use href="#spade" transform="translate(-23 -20) scale(.28)"/><use href="#spade"/><g transform="rotate(180)"><text x="-29" y="-29">A</text><use href="#spade" transform="translate(-23 -20) scale(.28)"/></g></g>
+      </svg>
+    </div>
+    <div class="features">
+      <div class="row"><i data-icon="cards"></i><div><b>Własna talia</b><small>Rozdajcie karty i wpiszcie je na swoich urządzeniach.</small></div></div>
+      <div class="row"><i data-icon="chips"></i><div><b>Wirtualne żetony</b><small>River liczy zakłady i dzieli pulę po rozdaniu.</small></div></div>
+      <div class="row"><i data-icon="people"></i><div><b>Od 2 do 9 graczy</b><small>Jeden kod łączy telefony i przeglądarki przy stole.</small></div></div>
+    </div>
+  </div>
+  <form id="seat" class="box">
+    <h2><i data-icon="user"></i>Twoje miejsce</h2>
+    <div class="tabs">
+      <button type="button" aria-pressed="true" id="create">Utwórz stół</button>
+      <button type="button" aria-pressed="false" id="join">Dołącz</button>
+    </div>
+    <label for="nick">Twój nick</label>
+    <div class="field"><i data-icon="user"></i><input id="nick" autocomplete="nickname" placeholder="Wpisz nick" maxlength="18" required></div>
+    <fieldset id="joining" hidden disabled>
+      <label for="code">Kod stołu</label>
+      <div class="field"><i data-icon="hash"></i><input id="code" autocomplete="off" autocapitalize="characters" placeholder="6 znaków" maxlength="6" required></div>
+    </fieldset>
+    <fieldset id="creating">
+      <details>
+        <summary class="row"><i data-icon="sliders"></i><div><b>Ustawienia stołu</b><small id="config">1000 żetonów · blindy 5 / 10</small></div><i data-icon="down"></i></summary>
+        <div class="pair">
+          <label>Żetony na start<input id="stack" type="number" min="20" max="1000000" value="1000" required></label>
+          <label>Mały blind<input id="sb" type="number" min="1" max="500000" value="5" required></label>
+        </div>
+        <label class="switch"><input type="checkbox" id="odds" role="switch">Pokaż szanse od początku rozdania</label>
+      </details>
+    </fieldset>
+    <button class="primary" type="submit" id="submit"><span>Otwórz stół</span><i data-icon="arrow"></i></button>
+    <noscript>Włącz JavaScript, aby utworzyć stół lub dołączyć.</noscript>
+  </form>
+</section>
+<section id="game" hidden></section>
+<p id="notice" role="status" hidden></p>
+</main>
+<footer>River Poker <span>♠</span> Wyłącznie wirtualne żetony</footer>
+<dialog id="guide">
+  <form method="dialog"><button class="close" aria-label="Zamknij"><i data-icon="close"></i></button></form>
+  <h2>Jak grać</h2>
+  <ol>
+    <li><b>Usiądźcie przy stole.</b> Przygotujcie talię 52 kart bez jokerów. Jedna osoba otwiera stół i podaje pozostałym kod.</li>
+    <li><b>Rozdajcie po dwie karty.</b> Każdy wybiera swoje karty na ekranie. W aplikacji na Androida można też skanować karty aparatem.</li>
+    <li><b>Licytujcie po kolei.</b> Po każdej rundzie gospodarz dodaje odkryte karty wspólne. Najpierw trzy, potem po jednej.</li>
+    <li><b>Sprawdźcie wynik.</b> Wygrywa najlepszy układ pięciu kart albo ostatnia osoba, która nie spasowała. River dzieli pulę i zapisuje stan żetonów.</li>
+  </ol>
+</dialog>
+<dialog id="picker"></dialog>
+</body></html>
